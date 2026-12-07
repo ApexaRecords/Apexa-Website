@@ -1,0 +1,58 @@
+/* Global styles: design tokens and a light reset. Component styles live in each component. */
+:root {
+  --color-bg: #0b0b0f;
+  --color-text: #f2f2f2;
+  --color-muted: #9a9aa6;
+  --color-accent: #c6ff3d; /* PLACEHOLDER: brand colour */
+
+  --font-body: system-ui, sans-serif;
+  --font-display: system-ui, sans-serif; /* PLACEHOLDER: brand font */
+
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
+
+  --max-width: 72rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+main {
+  flex: 1;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  width: min(100% - 2 * var(--space-m), var(--max-width));
+  margin-inline: auto;
+}
