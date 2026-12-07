@@ -1,1 +1,17 @@
-*.env
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment variables
+.env
+.env.*
+
+# os / editor
+.DS_Store
+.idea/
