@@ -1,0 +1,17 @@
+---
+import { SITE } from '@/config/site';
+
+const year = new Date().getFullYear(); // worked out at build time
+---
+
+<footer class="container">
+  <p>© {year} {SITE.name}</p>
+</footer>
+
+<style>
+  footer {
+    padding-block: var(--space-l);
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+</style>

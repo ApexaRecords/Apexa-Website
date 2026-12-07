@@ -1,0 +1,48 @@
+---
+import { SITE, NAV } from '@/config/site';
+
+// Astro.url is the current page's URL, so we can highlight the active link.
+const current = Astro.url.pathname;
+---
+
+<header class="container">
+  <a href="/" class="logo">{SITE.name}</a>
+  <nav aria-label="Main">
+    <ul>
+      {
+        NAV.map((item) => (
+          <li>
+            <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<style>
+  /* Styles in a component's <style> tag are scoped: they only affect this component. */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: var(--space-m);
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  ul {
+    display: flex;
+    gap: var(--space-m);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  a[aria-current='page'] {
+    color: var(--color-accent);
+  }
+</style>
