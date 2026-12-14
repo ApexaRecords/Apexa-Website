@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ArtistCard from './ArtistCard.astro';
+
+interface Props {
+  heading?: string;
+  artists: CollectionEntry<'artists'>[];
+}
+
+const { heading = 'Artists', artists } = Astro.props;
+---
+
+<section class="container">
+  <h2>{heading}</h2>
+  {
+    artists.length === 0 ? (
+      <p>No artists yet.</p>
+    ) : (
+      <ul>
+        {artists.map((artist) => (
+          <li>
+            <ArtistCard artist={artist} />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</section>
+
+<style>
+  section {
+    padding-block: var(--space-l);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: var(--space-l);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+</style>

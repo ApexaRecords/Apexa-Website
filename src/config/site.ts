@@ -6,5 +6,6 @@ export const SITE = {
 
 export const NAV = [
   { label: 'Home', href: '/' },
-  // Add other links here as created
+  { label: 'Artists', href: '/artists/' },
+  { label: 'Projects', href: '/projects/' },
 ];

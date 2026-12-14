@@ -1,0 +1,11 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArtistGrid from '@/components/sections/ArtistGrid/ArtistGrid.astro';
+import { getArtists } from '@/lib/content';
+
+const artists = await getArtists();
+---
+
+<BaseLayout title="Artists">
+  <ArtistGrid artists={artists} />
+</BaseLayout>

@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, date, type, summary, cover, coverAlt } = project.data;
+---
+
+<a class="card" href={`/projects/${project.id}/`}>
+  {cover && <Image src={cover} alt={coverAlt ?? title} width={600} />}
+  <p class="meta">
+    <span>{type}</span> · <time datetime={date.toISOString()}>{date.toLocaleDateString('en', { dateStyle: 'medium' })}</time>
+  </p>
+  <h3>{title}</h3>
+  <p>{summary}</p>
+</a>
+
+<style>
+  .card {
+    display: block;
+    text-decoration: none;
+  }
+  .meta {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    margin-bottom: 0;
+  }
+  h3 {
+    margin: 0;
+  }
+</style>

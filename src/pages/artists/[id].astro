@@ -1,0 +1,58 @@
+---
+// A dynamic route: one page per artist. The [id] in the file name is filled in
+// from getStaticPaths, which runs at build time and lists every page to create.
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectList from '@/components/sections/ProjectList/ProjectList.astro';
+import { getArtists, getProjects } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const artists = await getArtists();
+  return artists.map((artist) => ({ params: { id: artist.id }, props: { artist } }));
+}
+
+const { artist } = Astro.props;
+const { Content } = await render(artist); // the Markdown body, as HTML
+const { name, role, links } = artist.data;
+
+// Projects that list this artist.
+const projects = (await getProjects()).filter((p) =>
+  p.data.artists.some((ref) => ref.id === artist.id),
+);
+---
+
+<BaseLayout title={name}>
+  <article class="container">
+    <h1>{name}</h1>
+    {role && <p class="role">{role}</p>}
+    <Content />
+    {
+      links.length > 0 && (
+        <ul class="links">
+          {links.map((link) => (
+            <li>
+              <a href={link.url}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </article>
+  {projects.length > 0 && <ProjectList heading={`Projects with ${name}`} projects={projects} />}
+</BaseLayout>
+
+<style>
+  article {
+    padding-block: var(--space-l);
+    max-width: 48rem;
+  }
+  .role {
+    color: var(--color-muted);
+  }
+  .links {
+    display: flex;
+    gap: var(--space-m);
+    list-style: none;
+    padding: 0;
+  }
+</style>
