@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  heading?: string;
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { heading = 'Projects', projects } = Astro.props;
+---
+
+<section class="container">
+  <h2>{heading}</h2>
+  {
+    projects.length === 0 ? (
+      <p>No projects yet.</p>
+    ) : (
+      <ul>
+        {projects.map((project) => (
+          <li>
+            <ProjectCard project={project} />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</section>
+
+<style>
+  section {
+    padding-block: var(--space-l);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: var(--space-l);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+</style>

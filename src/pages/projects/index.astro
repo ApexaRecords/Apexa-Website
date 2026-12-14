@@ -1,0 +1,11 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectList from '@/components/sections/ProjectList/ProjectList.astro';
+import { getProjects } from '@/lib/content';
+
+const projects = await getProjects();
+---
+
+<BaseLayout title="Projects">
+  <ProjectList projects={projects} />
+</BaseLayout>
