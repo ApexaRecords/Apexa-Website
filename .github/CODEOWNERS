@@ -1,0 +1,8 @@
+# Who must review changes to which files.
+# GitHub requests a review from the owner automatically when a PR touches a matching path.
+# Later lines win over earlier ones. Paths are relative to the repo root.
+#
+# For now every change goes through Syntho.
+
+
+*    @synthojames
