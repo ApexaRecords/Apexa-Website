@@ -1,10 +1,10 @@
 ---
-title: APXA-C02 (COMPILATION ALBUM 002) APEXA DISC-02 : COMPLEX
+title: "APXA-C02 (COMPILATION ALBUM 002) APEXA DISC-02 : COMPLEX"
 date: 2025-10-26
 type: release
 artists:
   - test-artist
-summary: A one-line description shown on cards and in search results.
+summary: "APEXA DISC-02 : COMPLEX"
 links:
   - label: Bandcamp
     url: https://apexarecords.bandcamp.com/album/apexa-disc-02-complex

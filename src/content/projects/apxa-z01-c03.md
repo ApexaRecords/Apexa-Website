@@ -1,10 +1,10 @@
 ---
-title: APXA-Z01-C03 (DESIGN ZINE + COMPILATION ALBUM 003)
+title: "APXA-Z01-C03 (DESIGN ZINE + COMPILATION ALBUM 003)"
 date: 2026-10-25
 type: release
 artists:
   - test-artist
-summary: A one-line description shown on cards and in search results.
+summary: APEXA  - SYSTEM METAMORPHICS
 links:
   - label: Bandcamp
     url: https://apexarecords.bandcamp.com/album/system-metamorphics

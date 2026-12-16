@@ -1,10 +1,10 @@
 ---
-title: APXA-C01 (COMPILATION ALBUM 001) APEXA DISC-01 : REFLEX
+title: "APXA-C01 (COMPILATION ALBUM 001) APEXA DISC-01 : REFLEX"
 date: 2024-10-27
 type: release
 artists:
   - test-artist
-summary: APEXA DISC-01 : REFLEX
+summary: "APEXA DISC-01 : REFLEX"
 links:
   - label: Bandcamp
     url: https://apexarecords.bandcamp.com/album/apexa-disc-01-reflex
