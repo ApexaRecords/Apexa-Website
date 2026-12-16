@@ -22,3 +22,18 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# cloudflare local files
+.wrangler/
+.dev.vars*
+
+# media belongs in R2, not git (see the step 5 guide)
+*.mp3
+*.wav
+*.flac
+*.aiff
+*.m4a
+*.ogg
+*.mp4
+*.mov
+*.webm

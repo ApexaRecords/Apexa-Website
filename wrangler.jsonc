@@ -1,0 +1,23 @@
+// Cloudflare Workers config.
+// This site has no server code: Cloudflare just serves the files Astro builds into ./dist.
+// Workers Builds reads this file on every build (see the step 5 guide).
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+
+  // Must match the Worker's name in the Cloudflare dashboard, or the build fails.
+  "name": "apexa-website",
+
+  // Which version of the Workers runtime to use. Set once; bump it deliberately.
+  "compatibility_date": "2026-12-15",
+
+  "assets": {
+    // The folder `npm run build` writes.
+    "directory": "./dist",
+    // Unknown URLs get dist/404.html with a real 404 status.
+    "not_found_handling": "404-page"
+  },
+
+  // Settings for per-branch preview deployments. Empty means "same as production".
+  // The block has to exist for Worker Previews, even if empty.
+  "previews": {}
+}

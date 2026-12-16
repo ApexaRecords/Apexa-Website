@@ -1,0 +1,30 @@
+---
+// A plain HTML audio player for one track stored in R2.
+// No JavaScript: the browser's built-in player streams it.
+// The future custom player (an island) will replace this component, not the content.
+import { mediaUrl } from '@/lib/media';
+
+interface Props {
+  title: string;
+  src: string; // path inside the R2 bucket, e.g. "audio/example-release/track-01.mp3"
+}
+
+const { title, src } = Astro.props;
+---
+
+<figure>
+  <figcaption>{title}</figcaption>
+  <audio controls preload="none" src={mediaUrl(src)}></audio>
+</figure>
+
+<style>
+  figure {
+    margin: var(--space-m) 0;
+  }
+  figcaption {
+    margin-bottom: var(--space-s);
+  }
+  audio {
+    width: 100%;
+  }
+</style>
