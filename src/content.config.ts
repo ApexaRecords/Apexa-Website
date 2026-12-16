@@ -11,6 +11,12 @@ const link = z.object({
   url: z.url(),
 });
 
+// A track stored in the R2 media bucket. `src` is its path inside the bucket.
+const track = z.object({
+  title: z.string(),
+  src: z.string().regex(/^[a-z0-9/_.-]+$/, 'Use lowercase, numbers, - _ . and / only'),
+});
+
 const artists = defineCollection({
   // Every .md file in src/content/artists is one artist. The file name becomes its id.
   loader: glob({ pattern: '**/*.md', base: './src/content/artists' }),
@@ -38,6 +44,7 @@ const projects = defineCollection({
       cover: image().optional(),
       coverAlt: z.string().optional(),
       links: z.array(link).default([]),
+      tracks: z.array(track).default([]), // audio in R2, played on the project page
       draft: z.boolean().default(false),
     }),
 });
